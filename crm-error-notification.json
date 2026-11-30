@@ -1,0 +1,52 @@
+{
+  "name": "CRM Error Notification System",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d88bee79-55f9-4572-b492-5364527d645c",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "your-email@example.invalid",
+        "subject": "CRM Automation Error Alert",
+        "emailType": "text",
+        "message": "={{ 'CRM AUTOMATION ERROR ALERT\\n\\n' +\n'Workflow: ' + ($json.workflow?.name || 'Unknown') + '\\n' +\n'Failed Node: ' + ($json.execution?.lastNodeExecuted || 'Unknown') + '\\n' +\n'Error: ' + ($json.execution?.error?.message || $json.trigger?.error?.message || 'Check n8n executions') + '\\n' +\n'Execution URL: ' + ($json.execution?.url || 'Not available') + '\\n\\n' +\n'Please check your n8n workflow and fix the issue.' }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "f2df7472-74bc-4b43-ad72-1f34aea81029",
+      "name": "Send a message"
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false,
+  "pinData": {}
+}
